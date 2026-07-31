@@ -1,0 +1,6 @@
+{
+  "name": "where.co Landing Page",
+  "description": "A minimal e-commerce fashion landing page with a strict 16:9 aspect ratio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
