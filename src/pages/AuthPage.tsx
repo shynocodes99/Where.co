@@ -1,0 +1,6 @@
+import {Link} from '../components/ui/Link';
+
+export function AuthPage({mode}: {mode: 'login' | 'register'}) {
+  const isRegister = mode === 'register';
+  return <main className="mx-auto grid max-w-5xl gap-12 px-5 py-16 lg:grid-cols-2 lg:px-8"><section><p className="eyebrow text-[#9a7a35]">Account access</p><h1 className="mt-4 font-serif-display text-6xl leading-none">{isRegister ? 'Create a Where.co profile.' : 'Sign in to Where.co.'}</h1><p className="mt-6 text-lg leading-8 text-stone-600">Authentication is intentionally visual only in Phase 1. Favorites work locally without an account.</p></section><form className="grid h-fit gap-5 border border-stone-300 bg-white p-6"><input className="border border-stone-300 px-4 py-3" placeholder="Email" /><input className="border border-stone-300 px-4 py-3" placeholder="Password" type="password" /><button type="button" className="bg-[#171512] px-5 py-4 text-white">{isRegister ? 'Create visual account' : 'Sign in visually'}</button><p className="text-sm text-stone-600">{isRegister ? 'Already have an account?' : 'New to Where.co?'} <Link to={isRegister ? '/login' : '/register'} className="underline">{isRegister ? 'Sign in' : 'Register'}</Link></p></form></main>;
+}

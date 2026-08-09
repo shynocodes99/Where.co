@@ -1,6 +1,6 @@
 {
-  "name": "where.co Landing Page",
-  "description": "A minimal e-commerce fashion landing page with a strict 16:9 aspect ratio.",
+  "name": "Where.co Premium Real Estate",
+  "description": "A luxury real-estate marketplace frontend for curated homes, refined rentals, favorites, and advisor contact flows.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
