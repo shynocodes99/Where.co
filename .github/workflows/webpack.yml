@@ -1,4 +1,4 @@
-name: NodeJS with Webpack
+name: Frontend QA
 
 on:
   push:
@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CI: true
 
     strategy:
       matrix:
@@ -22,7 +24,11 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
 
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Lint
+      run: npm run lint
+
     - name: Build
-      run: |
-        npm install
-        npx webpack
+      run: npm run build
