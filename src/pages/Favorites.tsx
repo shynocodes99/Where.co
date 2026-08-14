@@ -1,0 +1,4 @@
+import React from 'react';
+import { properties } from '../data/properties';
+import PropertyCard from '../components/PropertyCard';
+export default function Favorites({saved,onSave}:{saved:string[];onSave:(id:string)=>void}){const list=properties.filter(p=>saved.includes(p.id));return <main className="search-page"><div className="container narrow"><div className="results-head"><div><span className="eyebrow">Your shortlist</span><h1>Favorites</h1><p>{list.length} saved {list.length===1?'property':'properties'} on this device.</p></div></div>{list.length?<div className="property-grid">{list.map(p=><PropertyCard key={p.id} property={p} saved onSave={()=>onSave(p.id)}/>)}</div>:<div className="empty-state"><h2>A quieter shortlist starts here.</h2><p>Save properties as you explore. They will remain here after you reload this device.</p><a href="/search" className="button button--dark">Explore properties</a></div>}</div></main>}
