@@ -1,23 +1,40 @@
 import React from 'react';
-import { ArrowRight, Compass, Heart, ShieldCheck } from 'lucide-react';
-import { properties } from '../data/properties';
-import PropertyCard from '../components/PropertyCard';
-import { SearchBar, SectionHeading } from '../components/SiteChrome';
+import './HomeReimagined.css';
+import { ArrowRight } from 'lucide-react';
 
-export default function Home({ saved, onSave }: { saved: string[]; onSave: (id:string)=>void }) {
- const featured = properties.filter(p=>p.featured).slice(0,4);
- const neighborhoods = [
-  {name:'San Francisco', copy:'Architectural homes, quiet streets, ocean light.', image:properties[0].images[0]},
-  {name:'New York', copy:'City residences with character and proportion.', image:properties[1].images[0]},
-  {name:'Malibu', copy:'Coastal villas shaped around the horizon.', image:properties[3].images[0]},
- ];
- return <>
-  <main>
-   <section className="hero"><img src={properties[3].images[0].src} alt="Quiet modern coastal home" className="hero-image"/><div className="hero-overlay"/><div className="container hero-content"><span className="eyebrow hero-eyebrow">A different way to discover property</span><h1>Describe your life.<br/><em>Find your place.</em></h1><p>Curated homes and spaces for the way you actually want to live.</p><SearchBar/></div></section>
-   <section className="section section--cream"><div className="container"><SectionHeading eyebrow="Selected properties" title="Places worth slowing down for" copy="A small, considered collection of demo properties. No noise. Just the details that matter."/><div className="property-grid property-grid--featured">{featured.map(p=><PropertyCard key={p.id} property={p} saved={saved.includes(p.id)} onSave={()=>onSave(p.id)}/>)}</div><div className="section-action"><a href="/search" className="text-link">Explore the collection <ArrowRight size={16}/></a></div></div></section>
-   <section className="section section--dark"><div className="container editorial-intro"><div><span className="eyebrow eyebrow--light">The Where.co difference</span><h2>Less marketplace.<br/><em>More point of view.</em></h2></div><p>Where.co is built around discovery rather than endless inventory. We make space for architecture, neighborhoods, context, and the people behind a property.</p></div><div className="container trust-grid"><div><Compass/><h3>Curated discovery</h3><p>Search a focused collection instead of fighting through noise.</p></div><div><ShieldCheck/><h3>Clear information</h3><p>Property facts, imagery, amenities, and broker context stay together.</p></div><div><Heart/><h3>Personal shortlist</h3><p>Save places locally and return to them whenever you are ready.</p></div></div></section>
-   <section className="section"><div className="container"><SectionHeading eyebrow="Neighborhoods" title="Start with how you want to live"/><div className="neighborhood-grid">{neighborhoods.map(n=><a className="neighborhood" href={`/search?location=${encodeURIComponent(n.name)}`} key={n.name}><img src={n.image.src} alt={n.image.alt}/><div><span>{n.name}</span><p>{n.copy}</p></div></a>)}</div></div></section>
-   <section className="sell-cta"><div className="container sell-cta__inner"><div><span className="eyebrow">For owners</span><h2>Have a place worth discovering?</h2><p>Tell us about the property. This demo prepares the intake for a future broker workflow.</p></div><a href="/sell" className="button button--dark">List your property <ArrowRight size={17}/></a></div></section>
-  </main>
- </>;
+export default function Home() {
+ return <main className="wc-home">
+  <div className="wc-container">
+   <nav className="wc-nav">
+    <div className="wc-brand">where.co<small>BROKERED DISCOVERY</small></div>
+    <div className="wc-links"><a href="/">Discover</a><a href="/search">Evaluate</a><a href="/sell">Act</a><a href="/favorites">Manage</a></div>
+    <a href="/broker" className="wc-broker">Broker sign in</a>
+   </nav>
+
+   <section className="wc-hero">
+    <div className="wc-hero-copy">
+     <div className="wc-kicker">ARCHITECTURE / COAST / CITY</div>
+     <h1>Describe your life.<br/>Find your place.</h1>
+     <p className="wc-hero-desc">A quieter way to discover exceptional places — matched by how you want to live, not just where you want to look.</p>
+     <div className="wc-pills"><span className="wc-pill">California</span><span className="wc-pill">Coastal calm</span><span className="wc-pill">$1M+</span></div>
+     <div className="wc-brief"><div className="wc-brief-label">YOUR BRIEF</div><div className="wc-brief-location">Malibu, California</div><div className="wc-brief-row"><span>Stay / Buy</span><span>Browse curated collection</span><a href="/search" className="wc-explore">Explore <ArrowRight size={13}/></a></div></div>
+    </div>
+    <div className="wc-hero-art"><div className="wc-art-a"/><div className="wc-art-b"/><div className="wc-art-c"/></div>
+   </section>
+
+   <section className="wc-section">
+    <div className="wc-index">01</div>
+    <h2 className="wc-section-title">Places with a point of view.</h2>
+    <p className="wc-section-copy">We curate residences, stays, land and trusted brokers around the feeling you are trying to create.</p>
+    <div className="wc-rule"/>
+    <div className="wc-cards">
+      <article className="wc-card"><div className="wc-card-art"><span className="wc-card-tag">STAY</span></div><div className="wc-card-body"><div className="wc-card-number">01</div><h3>Pacific Glass House</h3><div className="wc-card-meta"><span>Point Dume, Malibu</span><strong>$1,250 / night</strong></div></div></article>
+      <article className="wc-card"><div className="wc-card-art"><span className="wc-card-tag">STAY</span></div><div className="wc-card-body"><div className="wc-card-number">02</div><h3>Casa Sol</h3><div className="wc-card-meta"><span>Palm Springs, California</span><strong>From $980 / night</strong></div></div></article>
+      <article className="wc-card"><div className="wc-card-art"><span className="wc-card-tag">BUY</span></div><div className="wc-card-body"><div className="wc-card-number">03</div><h3>Canyon House</h3><div className="wc-card-meta"><span>Ojai, California</span><strong>$3.8M</strong></div></div></article>
+    </div>
+   </section>
+
+   <section className="wc-cta"><div><h2>For people who care where they land.</h2><p>Owners, brokers and seekers — bring your next move into focus.</p></div><a href="/">Enter Where.co</a></section>
+  </div>
+ </main>;
 }
