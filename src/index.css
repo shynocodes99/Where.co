@@ -1,22 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-display: "Playfair Display", Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background: #F4EFE6;
+  color: #171512;
+  text-rendering: optimizeLegibility;
 }
+button, a, input, select, textarea { touch-action: manipulation; }
+button, a { transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease, opacity 180ms ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #D7B56D; outline-offset: 3px; }
+input, select, textarea { border-radius: 0; background: transparent; color: #171512; }
+img { max-width: 100%; }
 
-button,
-a,
-input,
-select {
-  touch-action: manipulation;
+.eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+.field-shell { display: grid; gap: .3rem; border: 1px solid rgb(214 211 209); padding: .75rem 1rem; }
+.field-shell span { font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgb(120 113 108); }
+.field-shell input, .field-shell select { width: 100%; font-size: .92rem; font-weight: 600; outline: none; }
+.filter-input { border: 1px solid rgb(214 211 209); background: #fff; padding: .85rem 1rem; font-size: .875rem; }
+.property-card { animation: fadeUp 520ms ease both; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes imageReveal { from { opacity: .72; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+
+.reveal-up { animation: fadeUp 700ms cubic-bezier(.22, 1, .36, 1) both; }
+.delay-150 { animation-delay: 150ms; }
+.motion-safe\:animate-fade-in { animation: fadeIn 180ms ease both; }
+.motion-safe\:animate-drawer { animation: drawer 240ms cubic-bezier(.22, 1, .36, 1) both; }
+.motion-safe\:animate-image-reveal { animation: imageReveal 700ms cubic-bezier(.22, 1, .36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.001ms !important; }
 }
